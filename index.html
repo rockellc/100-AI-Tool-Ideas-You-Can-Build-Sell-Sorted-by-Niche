@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>100 AI Tool Ideas You Can Build & Sell — Sorted by Niche</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #FFFFFF;
+  --surface: #FFF5F7;
+  --card: #FFFBFC;
+  --primary: #E8748A;
+  --primary-dark: #c9566c;
+  --accent: #C9A96E;
+  --accent-light: #FDF3E3;
+  --text: #2D2D2D;
+  --muted: #8a7a7a;
+  --border: #F2DDE1;
+  --pop: #5B4FCF;
+  --pop-light: #F0EEFF;
+  --teal: #2A9D8F;
+  --teal-light: #E0F5F3;
+  --green: #4CAF7D;
+  --green-light: #EDFBF3;
+  --gold: #C9A96E;
+  --radius: 14px;
+  --shadow: 0 2px 16px rgba(232,116,138,.1);
+  --shadow-lg: 0 6px 32px rgba(232,116,138,.18);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Lato',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;}
+
+@media print{
+  .no-print,.nav-bar{display:none!important;}
+  body{background:white;}
+  .page-break{page-break-before:always;}
+  .cover{page-break-after:always;min-height:auto;}
+  .tool-card,.niche-section{page-break-inside:avoid;}
+}
+
+/* ── SAVE BUTTON ── */
+.no-print{position:fixed;bottom:24px;right:24px;z-index:999;background:var(--primary);color:#fff;border:none;border-radius:10px;padding:12px 22px;font-family:'Lato',sans-serif;font-size:.9rem;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(232,116,138,.4);transition:all .2s;}
+.no-print:hover{background:var(--primary-dark);transform:translateY(-2px);}
+
+/* ── STICKY NAV ── */
+.nav-bar{position:sticky;top:0;z-index:100;background:#2D2D2D;padding:0 24px;overflow-x:auto;white-space:nowrap;box-shadow:0 2px 12px rgba(0,0,0,.2);}
+.nav-bar::-webkit-scrollbar{height:3px;}
+.nav-bar::-webkit-scrollbar-thumb{background:var(--primary);}
+.nav-inner{display:flex;align-items:center;justify-content:center;gap:4px;padding:10px 0;flex-wrap:nowrap;}
+.nav-item{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:7px;font-size:.8rem;font-weight:700;color:rgba(255,255,255,.65);cursor:pointer;text-decoration:none;transition:all .2s;white-space:nowrap;border:1px solid transparent;}
+.nav-item:hover{background:rgba(255,255,255,.1);color:#fff;}
+.nav-item.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+.nav-cta{background:var(--accent)!important;color:#fff!important;border-color:var(--accent)!important;}
+.nav-divider{width:1px;height:20px;background:rgba(255,255,255,.2);margin:0 4px;flex-shrink:0;}
+
+/* ── COVER ── */
+.cover{min-height:100vh;background:linear-gradient(145deg,#2D2D2D 0%,#4a3555 40%,var(--primary) 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 40px;position:relative;overflow:hidden;}
+.cover::before{content:'';position:absolute;top:-100px;right:-100px;width:500px;height:500px;border-radius:50%;background:rgba(232,116,138,.12);}
+.cover::after{content:'';position:absolute;bottom:-80px;left:-80px;width:400px;height:400px;border-radius:50%;background:rgba(201,169,110,.1);}
+.cover-number{font-family:'Playfair Display',serif;font-size:12rem;font-weight:700;color:rgba(255,255,255,.06);position:absolute;top:0;left:30px;line-height:1;z-index:0;}
+.cover-badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.9);font-size:.73rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:6px 18px;border-radius:20px;margin-bottom:28px;display:inline-block;position:relative;z-index:1;}
+.cover h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,6vw,4rem);color:#fff;font-weight:700;line-height:1.12;margin-bottom:20px;position:relative;z-index:1;max-width:760px;}
+.cover h1 em{color:var(--accent);font-style:italic;}
+.cover-sub{font-size:1.1rem;color:rgba(255,255,255,.82);max-width:580px;margin:0 auto 36px;position:relative;z-index:1;line-height:1.7;}
+.cover-niches{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:44px;position:relative;z-index:1;}
+.cover-niche{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:.8rem;font-weight:700;padding:6px 14px;border-radius:20px;}
+.cover-divider{width:60px;height:3px;background:var(--accent);margin:0 auto 28px;position:relative;z-index:1;}
+.cover-byline{font-size:.86rem;color:rgba(255,255,255,.65);position:relative;z-index:1;font-style:italic;}
+.cover-byline strong{color:rgba(255,255,255,.92);font-style:normal;}
+
+/* ── HOW TO USE ── */
+.how-to-page{max-width:820px;margin:0 auto;padding:60px 40px;}
+.section-eyebrow{font-size:.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--primary);margin-bottom:10px;display:block;}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.2rem);color:var(--text);margin-bottom:16px;}
+.intro-text{font-size:.97rem;color:var(--muted);max-width:640px;line-height:1.75;margin-bottom:32px;}
+.studio-link{color:var(--primary);font-weight:700;text-decoration:underline;text-underline-offset:3px;}
+.studio-link:hover{color:var(--primary-dark);}
+
+/* ── HOW TO CARDS — teal pop ── */
+.how-to-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:36px;}
+.how-to-card{background:var(--teal-light);border:2px solid var(--teal);border-radius:var(--radius);padding:22px;text-align:center;}
+.how-to-num{width:38px;height:38px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;font-size:.9rem;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;}
+.how-to-card h3{font-family:'Playfair Display',serif;font-size:.95rem;color:#1a5c55;margin-bottom:6px;}
+.how-to-card p{font-size:.82rem;color:#2a7a70;line-height:1.55;}
+.how-to-card strong,.how-to-card a{color:#1a5c55;}
+
+/* ── CTA STRIP ── */
+.cta-strip{background:linear-gradient(135deg,var(--primary),var(--primary-dark));border-radius:var(--radius);padding:26px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+.cta-strip-text h3{font-family:'Playfair Display',serif;font-size:1.1rem;color:#fff;margin-bottom:4px;}
+.cta-strip-text p{font-size:.84rem;color:rgba(255,255,255,.82);}
+.cta-strip-link{background:#fff;color:var(--primary);padding:11px 22px;border-radius:8px;font-weight:700;font-size:.86rem;text-decoration:none;white-space:nowrap;transition:all .2s;}
+.cta-strip-link:hover{background:var(--surface);}
+
+/* ── NICHE SECTIONS ── */
+.niche-section{max-width:820px;margin:0 auto;padding:48px 40px;border-top:1px solid var(--border);}
+.niche-header{display:flex;align-items:center;gap:16px;margin-bottom:18px;}
+.niche-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.55rem;flex-shrink:0;}
+.niche-header-text h2{font-family:'Playfair Display',serif;font-size:1.45rem;color:var(--text);margin-bottom:2px;}
+.niche-header-text p{font-size:.83rem;color:var(--muted);}
+
+
+
+/* ── TOOLS ── */
+.tools-grid{display:grid;gap:11px;}
+.tool-card{background:var(--card);border:1.5px solid var(--border);border-radius:12px;padding:17px 19px;display:grid;grid-template-columns:auto 1fr auto;gap:13px;align-items:start;transition:box-shadow .2s,transform .15s;}
+.tool-card:hover{box-shadow:var(--shadow);transform:translateY(-1px);}
+.tool-card.hidden{display:none;}
+.tool-num{width:27px;height:27px;border-radius:50%;background:var(--surface);border:1.5px solid var(--border);color:var(--primary);font-weight:700;font-size:.77rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+.tool-body h3{font-family:'Playfair Display',serif;font-size:.98rem;color:var(--text);margin-bottom:4px;}
+.tool-body p{font-size:.84rem;color:var(--muted);line-height:1.6;}
+.tool-sells{font-size:.74rem;color:var(--primary);font-weight:700;margin-top:5px;display:flex;align-items:flex-start;gap:4px;}
+.tool-type-badge{font-size:.67rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:3px 9px;border-radius:20px;white-space:nowrap;flex-shrink:0;align-self:start;}
+.badge-generator{background:#FFF0F3;color:var(--primary);border:1px solid #F5C0C8;}
+.badge-quiz{background:#F0EEFF;color:var(--pop);border:1px solid #D4CCFF;}
+.badge-checklist{background:var(--green-light);color:#2d7a52;border:1px solid #b8e8cf;}
+.badge-calculator{background:var(--accent-light);color:#9e7030;border:1px solid #e8d5a0;}
+.badge-name{background:#F0EEFF;color:var(--pop);border:1px solid #D4CCFF;}
+.badge-worksheet{background:var(--teal-light);color:#1a6b61;border:1px solid #a0dbd4;}
+.badge-affirmation{background:#FFF0F3;color:#c0396b;border:1px solid #f5b8d0;}
+.badge-prompt{background:var(--accent-light);color:#8a5e20;border:1px solid #e8d0a0;}
+
+/* ── FIRST TOOL STAR ── */
+.tool-card.star-pick{background:var(--pop-light);border:2px solid var(--pop);position:relative;}
+.tool-card.star-pick::before{content:'⭐ Best First Build';position:absolute;top:-11px;left:16px;background:var(--pop);color:#fff;font-size:.66rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:3px 10px;border-radius:20px;}
+.tool-card.star-pick .tool-num{background:var(--pop);border-color:var(--pop);color:#fff;}
+.tool-card.star-pick .tool-body h3{color:var(--pop);}
+.tool-card.star-pick .tool-sells{color:var(--pop);}
+
+.tools-list-divider{display:flex;align-items:center;gap:12px;margin:6px 0 14px;}
+.tools-list-divider::before,.tools-list-divider::after{content:'';flex:1;height:1px;background:var(--border);}
+.tools-list-divider span{font-size:.7rem;color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;}
+
+/* ── BACK COVER ── */
+.back-cover{background:var(--surface);padding:60px 40px;text-align:center;border-top:3px solid var(--primary);max-width:820px;margin:0 auto;}
+.back-cover h2{font-family:'Playfair Display',serif;font-size:1.75rem;color:var(--text);margin-bottom:12px;}
+.back-cover p{color:var(--muted);font-size:.93rem;max-width:500px;margin:0 auto 28px;}
+.back-links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:28px;}
+.back-link{background:var(--primary);color:#fff;padding:12px 22px;border-radius:8px;font-weight:700;font-size:.86rem;text-decoration:none;transition:all .2s;}
+.back-link:hover{background:var(--primary-dark);}
+.back-link.outline{background:transparent;color:var(--primary);border:2px solid var(--primary);}
+.back-link.outline:hover{background:var(--primary);color:#fff;}
+.social-row{display:flex;gap:18px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:22px;}
+.social-icon{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--muted);font-size:.84rem;font-weight:700;transition:color .2s;}
+.social-icon:hover{color:var(--primary);}
+
+@media(max-width:600px){
+  .how-to-grid{grid-template-columns:1fr;}
+  .tool-card{grid-template-columns:auto 1fr;}
+  .tool-type-badge{display:none;}
+  .cover h1{font-size:2rem;}
+  .niche-section,.how-to-page{padding:36px 20px;}
+  .cta-strip{flex-direction:column;text-align:center;}
+  .cover-number{font-size:7rem;}
+}
+</style>
+</head>
+<body>
+
+<button class="no-print" onclick="window.print()">⬇️ Save as PDF</button>
+
+<!-- ══ COVER ══ -->
+<div class="cover" id="top">
+  <span class="cover-number">100</span>
+  <span class="cover-badge">Free Resource from Rockell at instantrights.com</span>
+  <h1>100 AI Tool Ideas You Can <em>Build &amp; Sell</em> — Sorted by Niche</h1>
+  <p class="cover-sub">The complete niche-by-niche guide for Etsy sellers, moms, entrepreneurs, bloggers, educators, foodies, and celebration planners who want to sell interactive digital tools online — no coding needed.</p>
+  <div class="cover-niches">
+    <span class="cover-niche">🎨 Etsy &amp; Craft</span>
+    <span class="cover-niche">🏠 Moms &amp; Family</span>
+    <span class="cover-niche">💼 Entrepreneurs</span>
+    <span class="cover-niche">✍️ Bloggers</span>
+    <span class="cover-niche">💆 Wellness</span>
+    <span class="cover-niche">📚 Education &amp; Kids</span>
+    <span class="cover-niche">🍳 Food &amp; Home</span>
+    <span class="cover-niche">💍 Celebrations &amp; Events</span>
+  </div>
+  <div class="cover-divider"></div>
+  <p class="cover-byline">Created by <strong>Rockell</strong> — builder of the Sticker Prompt Generator, Junk Journal Prompt Generator &amp; PinCraft AI</p>
+</div>
+
+<!-- ══ STICKY NAV ══ -->
+<nav class="nav-bar no-print">
+  <div class="nav-inner">
+    <a href="#how-to" class="nav-item" onclick="setNav(this)">📖 Start Here</a>
+    <div class="nav-divider"></div>
+    <a href="#etsy" class="nav-item" onclick="setNav(this)">🎨 Etsy</a>
+    <a href="#moms" class="nav-item" onclick="setNav(this)">🏠 Moms</a>
+    <a href="#entrepreneurs" class="nav-item" onclick="setNav(this)">💼 Business</a>
+    <a href="#bloggers" class="nav-item" onclick="setNav(this)">✍️ Bloggers</a>
+    <a href="#wellness" class="nav-item" onclick="setNav(this)">💆 Wellness</a>
+    <a href="#education" class="nav-item" onclick="setNav(this)">📚 Education</a>
+    <a href="#food" class="nav-item" onclick="setNav(this)">🍳 Food &amp; Home</a>
+    <a href="#celebrations" class="nav-item" onclick="setNav(this)">💍 Celebrations</a>
+    <div class="nav-divider"></div>
+    <a href="https://pincraftai.gumroad.com/l/qzlkq" target="_blank" class="nav-item nav-cta">🚀 Get the Studio — $19</a>
+  </div>
+</nav>
+
+<!-- ══ HOW TO USE ══ -->
+<div class="how-to-page" id="how-to">
+  <span class="section-eyebrow">Before you start creating</span>
+  <h2 class="section-title">How to use this guide</h2>
+  <p class="intro-text">Every idea here is an <strong>interactive tool</strong> — not a printable, not a PDF, not a static download. These are browser-based mini apps buyers click, use, and return to. They sell better, work on every device, and take one weekend to build using AI. Pick your idea then use the <a href="https://pincraftai.gumroad.com/l/qzlkq" target="_blank" class="studio-link">Sell Your First AI Tool — Studio</a> to generate everything you need.</p>
+  <div class="how-to-grid">
+    <div class="how-to-card">
+      <div class="how-to-num">1</div>
+      <h3>Pick your idea</h3>
+      <p>Find your niche and choose the tool that excites you most. Look for the <strong>⭐ Best First Build</strong> card — it is the strongest starting point in every section.</p>
+    </div>
+    <div class="how-to-card">
+      <div class="how-to-num">2</div>
+      <h3>Use the Studio</h3>
+      <p>Take your idea into the <a href="https://pincraftai.gumroad.com/l/qzlkq" target="_blank" class="studio-link" style="color:#1a5c55;">Sell Your First AI Tool — Studio</a>. Answer a few questions and get two complete AI prompts generated for you.</p>
+    </div>
+    <div class="how-to-card">
+      <div class="how-to-num">3</div>
+      <h3>Build &amp; publish</h3>
+      <p>Paste your prompt into Google AI Studio for free. Get your HTML file. Publish on GitHub Pages. List on Gumroad or Etsy. Done — this weekend.</p>
+    </div>
+  </div>
+  <div class="cta-strip">
+    <div class="cta-strip-text">
+      <h3>Ready to build your first tool?</h3>
+      <p>The <strong>Sell Your First AI Tool — Studio</strong> generates your complete build prompt and sales page prompt in minutes — $19.</p>
+    </div>
+    <a href="https://pincraftai.gumroad.com/l/qzlkq" target="_blank" class="cta-strip-link">Get the Studio — $19 →</a>
+  </div>
+</div>
+
+<!-- ══════════════ NICHE 1 — ETSY ══════════════ -->
+<div class="niche-section" id="etsy">
+  <div class="niche-header">
+    <div class="niche-icon" style="background:#FFF0F3;">🎨</div>
+    <div class="niche-header-text"><h2>Etsy &amp; Craft Sellers</h2><p>Sticker makers, junk journal creators, sublimation sellers, printable designers, and handmade shop owners</p></div>
+  </div>
+  </div>
+  <div class="tools-grid" id="grid-etsy">
+    <div class="tool-card star-pick"><div class="tool-num">1</div><div class="tool-body"><h3>Sticker Theme Idea Generator</h3><p>User selects a style (kawaii, vintage, cottagecore, bold) and gets 5 specific sticker concept ideas with a colour palette and mood description for each. Regenerate for fresh results instantly.</p><p class="tool-sells">💰 High demand — sticker sellers are one of the largest Etsy categories and constantly need fresh design inspiration</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">2</div><div class="tool-body"><h3>Etsy Listing Title Generator</h3><p>User types their product description and gets 5 SEO-optimised Etsy listing title variations ready to copy and test. Includes keyword suggestions for each.</p><p class="tool-sells">💰 High demand — every Etsy seller needs better titles and most hate writing them</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">3</div><div class="tool-body"><h3>Junk Journal Spread Prompt Generator</h3><p>User picks a theme (botanical, vintage Paris, cottagecore, gothic) and gets 5 detailed AI image prompts for unique junk journal spreads — ready to paste into Midjourney or Canva AI.</p><p class="tool-sells">💰 High demand — junk journal community is passionate and buys tools that save creative time</p></div><span class="tool-type-badge badge-prompt">Prompt Generator</span></div>
+    <div class="tool-card"><div class="tool-num">4</div><div class="tool-body"><h3>Sublimation Colour Palette Generator</h3><p>User selects a mood (boho, retro, minimalist, neon) and gets a complete 5-colour palette with hex codes, product pairing ideas, and a design theme for each.</p><p class="tool-sells">💰 Sells well — sublimation sellers constantly need palette inspiration for tumblers and shirts</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">5</div><div class="tool-body"><h3>Print on Demand Slogan Generator</h3><p>User enters a niche (cat moms, nurses, teachers, gym girls) and gets 5 funny or heartfelt slogan ideas ready to put on shirts, mugs, totes, and stickers.</p><p class="tool-sells">💰 Sells well — POD sellers need fresh slogan ideas that are not already everywhere</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">6</div><div class="tool-body"><h3>Etsy Shop Name Generator</h3><p>User enters their niche and 3 words describing their style. Gets 5 creative brandable Etsy shop name ideas with a vibe description for each.</p><p class="tool-sells">💰 High demand — new Etsy sellers open shops every day and naming is always a pain point</p></div><span class="tool-type-badge badge-name">Name Generator</span></div>
+    <div class="tool-card"><div class="tool-num">7</div><div class="tool-body"><h3>Seasonal Craft Theme Generator</h3><p>User picks a season or holiday and gets 5 trending craft theme ideas with a description of what sells, what colours to use, and what products to apply the theme to.</p><p class="tool-sells">💰 Evergreen — seasonal content is needed 4 times a year by every craft seller</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">8</div><div class="tool-body"><h3>Washi Tape Pattern Prompt Generator</h3><p>User picks an aesthetic and gets 5 detailed AI image prompts for washi tape pattern designs — ready to paste into Midjourney, Canva AI, or Adobe Firefly.</p><p class="tool-sells">💰 Moderate demand — washi tape design is a growing niche with a dedicated buyer community</p></div><span class="tool-type-badge badge-prompt">Prompt Generator</span></div>
+    <div class="tool-card"><div class="tool-num">9</div><div class="tool-body"><h3>Digital Product Bundle Idea Generator</h3><p>User selects their product type and gets 5 bundle ideas with suggested contents, a bundle name, and a recommended price point — ready to list immediately.</p><p class="tool-sells">💰 Sells well — bundling is the fastest way to increase average order value on Etsy</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">10</div><div class="tool-body"><h3>Clipart Collection Name Generator</h3><p>User describes their clipart style and subject and gets 5 creative collection name ideas with a short tagline — perfect for Etsy listings and social branding.</p><p class="tool-sells">💰 Moderate demand — clipart sellers often struggle with naming their collections consistently</p></div><span class="tool-type-badge badge-name">Name Generator</span></div>
+    <div class="tool-card"><div class="tool-num">11</div><div class="tool-body"><h3>Etsy Tag Generator</h3><p>User types their product name and category. Gets 13 optimised Etsy tags (the maximum allowed) with a short explanation of why each tag was chosen for searchability.</p><p class="tool-sells">💰 High demand — Etsy tags directly affect search ranking and most sellers get them wrong</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">12</div><div class="tool-body"><h3>Embroidery Pattern Prompt Generator</h3><p>User selects a style (floral, geometric, folk art, botanical) and gets 5 detailed embroidery design prompts with colour suggestions and stitch type recommendations.</p><p class="tool-sells">💰 Growing niche — embroidery and needlework creators are a passionate and underserved digital product audience</p></div><span class="tool-type-badge badge-prompt">Prompt Generator</span></div>
+  </div>
+</div>
+
+<!-- ══════════════ NICHE 2 — MOMS ══════════════ -->
+<div class="niche-section" id="moms">
+  <div class="niche-header">
+    <div class="niche-icon" style="background:var(--green-light);">🏠</div>
+    <div class="niche-header-text"><h2>Moms &amp; Family</h2><p>Busy moms, homeschool parents, family organisers, and anyone managing a household with kids</p></div>
+  </div>
+  </div>
+  <div class="tools-grid" id="grid-moms">
+    <div class="tool-card star-pick"><div class="tool-num">13</div><div class="tool-body"><h3>Kids Activity Idea Generator</h3><p>Mom enters child's age and available materials (crayons, cardboard, playdough) and gets 5 specific screen-free activity ideas with step-by-step instructions and a learning outcome for each.</p><p class="tool-sells">💰 High demand — moms search for quick activity ideas every school holiday and rainy afternoon</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">14</div><div class="tool-body"><h3>Family Meal Plan Generator</h3><p>User enters family size, dietary preferences, and available cook time. Gets a 5-day dinner plan with simple recipes and a shopping list summary.</p><p class="tool-sells">💰 High demand — meal planning is one of the most searched topics for moms online every week</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">15</div><div class="tool-body"><h3>Personalised Chore Chart Builder</h3><p>Parent enters child's name, age, and available days. Gets a customised chore chart with age-appropriate tasks, a reward suggestion, and motivational language using the child's actual name.</p><p class="tool-sells">💰 Sells well — a personalised interactive version beats any static printable chore chart</p></div><span class="tool-type-badge badge-checklist">Checklist Builder</span></div>
+    <div class="tool-card"><div class="tool-num">16</div><div class="tool-body"><h3>Back-to-School Routine Generator</h3><p>User enters number of kids, school start time, and biggest morning pain point. Gets a step-by-step morning routine plan with time blocks and 3 tips for making it stick.</p><p class="tool-sells">💰 Seasonal bestseller — back to school content peaks every August and September without fail</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">17</div><div class="tool-body"><h3>Lunchbox Idea Generator</h3><p>Parent selects child's age and dietary restrictions. Gets 5 fun lunchbox ideas with a theme name, item list, and a prep time estimate for each.</p><p class="tool-sells">💰 Evergreen — lunchbox content is searched every single school day of the year</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">18</div><div class="tool-body"><h3>Parenting Style Quiz</h3><p>User answers 8 questions about their approach to discipline, routines, and family values. Gets a personalised parenting style description with 3 strengths, 2 growth areas, and a resource recommendation.</p><p class="tool-sells">💰 High demand — quiz tools in parenting are widely shared on social media and drive organic traffic</p></div><span class="tool-type-badge badge-quiz">Quiz Tool</span></div>
+    <div class="tool-card"><div class="tool-num">19</div><div class="tool-body"><h3>Homeschool Lesson Starter Generator</h3><p>User picks subject and grade level and gets 5 creative lesson openers with a curiosity hook, a hands-on activity, and one discussion question for each.</p><p class="tool-sells">💰 Sells well — homeschool community is large, engaged, and actively spends on educational tools</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">20</div><div class="tool-body"><h3>Kids Birthday Party Theme Generator</h3><p>Parent enters child's age and favourite things. Gets 3 unique party theme ideas with colour palette, decor suggestions, activity ideas, and a food theme for each.</p><p class="tool-sells">💰 High demand — birthday party planning is a massive search category and parents plan months ahead</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">21</div><div class="tool-body"><h3>Weekly Family Reset Checklist Builder</h3><p>User enters family size and biggest household challenge. Gets a personalised Sunday reset checklist with tasks grouped by area — kitchen, kids, laundry, planning — with time estimates.</p><p class="tool-sells">💰 Sells well — family organisation is a top-performing niche on Pinterest and YouTube</p></div><span class="tool-type-badge badge-checklist">Checklist Builder</span></div>
+    <div class="tool-card"><div class="tool-num">22</div><div class="tool-body"><h3>Weekend Family Activity Generator</h3><p>User enters number of kids, ages, location type, and budget. Gets 5 specific weekend activity ideas with a what-you-need list and estimated cost for each.</p><p class="tool-sells">💰 Sells well — parents search for weekend activity ideas every single Friday afternoon</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">23</div><div class="tool-body"><h3>Bedtime Routine Generator</h3><p>Parent enters child's age and biggest bedtime challenge (stalling, fears, overstimulation). Gets a step-by-step calming bedtime routine with timing and a soothing script for each step.</p><p class="tool-sells">💰 High demand — bedtime struggles are a universal parenting pain point searched daily</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">24</div><div class="tool-body"><h3>Kid's Learning Style Quiz</h3><p>Parent answers 10 short questions about their child's behaviour and preferences. Gets a personalised learning style result (visual, auditory, kinesthetic) with 5 tailored activity and study suggestions.</p><p class="tool-sells">💰 Moderate demand — learning style tools appeal to both homeschool families and school parents</p></div><span class="tool-type-badge badge-quiz">Quiz Tool</span></div>
+  </div>
+</div>
+
+<!-- ══════════════ NICHE 3 — ENTREPRENEURS ══════════════ -->
+<div class="niche-section" id="entrepreneurs">
+  <div class="niche-header">
+    <div class="niche-icon" style="background:#F0EEFF;">💼</div>
+    <div class="niche-header-text"><h2>Entrepreneurs &amp; Business Owners</h2><p>Coaches, freelancers, small business owners, side hustlers, and online service providers</p></div>
+  </div>
+  </div>
+  <div class="tools-grid" id="grid-entrepreneurs">
+    <div class="tool-card star-pick"><div class="tool-num">25</div><div class="tool-body"><h3>30-Day Content Idea Generator</h3><p>User enters their niche and target audience. Gets 30 specific content ideas organised by type — educational, behind the scenes, promotional, personal — one for every day of the month.</p><p class="tool-sells">💰 High demand — content planning is the biggest pain point for solo business owners everywhere</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">26</div><div class="tool-body"><h3>Email Subject Line Generator</h3><p>User types their email topic and gets 5 subject line variations — curiosity, value, urgency, story, and question styles — with an open rate tip for each.</p><p class="tool-sells">💰 High demand — every email marketer needs better subject lines and most hate writing them</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">27</div><div class="tool-body"><h3>Business Name Generator</h3><p>User answers 4 questions about their business style, audience, and values. Gets 5 unique brandable business name ideas with a feel description and domain availability note.</p><p class="tool-sells">💰 High demand — new businesses launch every day and naming is always a struggle</p></div><span class="tool-type-badge badge-name">Name Generator</span></div>
+    <div class="tool-card"><div class="tool-num">28</div><div class="tool-body"><h3>Client Onboarding Checklist Builder</h3><p>User selects their service type (coach, designer, VA, copywriter). Gets a fully customised onboarding checklist with welcome steps, information to collect, and first-week actions.</p><p class="tool-sells">💰 Sells well — freelancers buy anything that makes them look more professional to new clients</p></div><span class="tool-type-badge badge-checklist">Checklist Builder</span></div>
+    <div class="tool-card"><div class="tool-num">29</div><div class="tool-body"><h3>Freelance Rate Calculator</h3><p>User enters monthly income goal, available work hours, and expenses. Gets their recommended hourly rate, project minimum, and a monthly client load suggestion.</p><p class="tool-sells">💰 High demand — pricing is the most common question in every freelance and entrepreneur community</p></div><span class="tool-type-badge badge-calculator">Calculator</span></div>
+    <div class="tool-card"><div class="tool-num">30</div><div class="tool-body"><h3>Social Media Caption Generator</h3><p>User enters post topic and goal (educate, inspire, sell, engage). Gets 5 caption variations with a hook, body, and CTA — formatted for Instagram or LinkedIn.</p><p class="tool-sells">💰 High demand — social caption writing is the most outsourced content task for small businesses</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">31</div><div class="tool-body"><h3>Digital Product Idea Generator</h3><p>User enters their expertise and target audience. Gets 5 digital product ideas with a format recommendation, suggested price, and best platform for each.</p><p class="tool-sells">💰 High demand — one of the most searched topics on YouTube and Pinterest right now</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">32</div><div class="tool-body"><h3>Lead Magnet Idea Generator</h3><p>User enters their niche and email list goal. Gets 5 specific lead magnet ideas with a format, a title suggestion, and a one-line value proposition — ready to build immediately.</p><p class="tool-sells">💰 High demand — every online entrepreneur needs a lead magnet and most struggle to decide what to create</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">33</div><div class="tool-body"><h3>Testimonial Request Generator</h3><p>User selects their service type and gets 3 ready-to-send testimonial request templates — email, DM, and post-project survey — personalised and ready to copy.</p><p class="tool-sells">💰 Sells well — most service providers hate asking for testimonials and will pay to make it easy</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">34</div><div class="tool-body"><h3>Brand Voice Generator</h3><p>User answers 5 questions about their personality and audience. Gets a custom brand voice description with 3 dos and 3 do-nots, a tone label, and 2 example sentences in their voice.</p><p class="tool-sells">💰 Moderate demand — brand voice is a growing topic for solo entrepreneurs building personal brands</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">35</div><div class="tool-body"><h3>Digital Product Price Calculator</h3><p>User enters their product type, time invested, and target monthly income. Gets a recommended price, a sales volume target, and a launch vs evergreen pricing strategy.</p><p class="tool-sells">💰 Sells well — pricing digital products is one of the most confusing decisions for new creators</p></div><span class="tool-type-badge badge-calculator">Calculator</span></div>
+    <div class="tool-card"><div class="tool-num">36</div><div class="tool-body"><h3>Podcast Name Generator</h3><p>User enters their podcast topic, target listener, and 3 words that describe their tone. Gets 5 memorable podcast name ideas with a tagline and a short rationale for each.</p><p class="tool-sells">💰 Growing niche — podcasting is booming and every new podcaster agonises over their show name</p></div><span class="tool-type-badge badge-name">Name Generator</span></div>
+  </div>
+</div>
+
+<!-- ══════════════ NICHE 4 — BLOGGERS ══════════════ -->
+<div class="niche-section" id="bloggers">
+  <div class="niche-header">
+    <div class="niche-icon" style="background:var(--accent-light);">✍️</div>
+    <div class="niche-header-text"><h2>Bloggers &amp; Content Creators</h2><p>Bloggers, YouTubers, podcasters, newsletter writers, and anyone who creates content regularly</p></div>
+  </div>
+  </div>
+  <div class="tools-grid" id="grid-bloggers">
+    <div class="tool-card star-pick"><div class="tool-num">37</div><div class="tool-body"><h3>YouTube Video Title Generator</h3><p>User enters video topic and niche. Gets 5 click-worthy title variations — curiosity, search, trend, and personal story angles — with a note on why each would perform well.</p><p class="tool-sells">💰 High demand — every YouTuber spends too long on titles and actively looks for tools to help</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">38</div><div class="tool-body"><h3>Blog Post Title Generator</h3><p>User enters topic and target audience. Gets 5 SEO-friendly title variations — how-to, list, question, story, and curiosity formats — with a description of each angle.</p><p class="tool-sells">💰 High demand — bloggers write multiple posts per week and titling is always a struggle</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">39</div><div class="tool-body"><h3>Blog Post Outline Worksheet Generator</h3><p>User enters their blog post title and gets a complete structured outline — intro hook, 4 to 6 H2 headings with sub-points, a conclusion, and an internal link prompt.</p><p class="tool-sells">💰 Sells well — bloggers who outline before writing publish faster and rank better</p></div><span class="tool-type-badge badge-worksheet">Worksheet Tool</span></div>
+    <div class="tool-card"><div class="tool-num">40</div><div class="tool-body"><h3>Pinterest Pin Title Generator</h3><p>User enters blog topic or product. Gets 5 Pinterest-optimised pin titles with keyword suggestions and a short description of which audience each targets.</p><p class="tool-sells">💰 Sells well — Pinterest is a major traffic source for bloggers and pin titles directly affect reach</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">41</div><div class="tool-body"><h3>Newsletter Subject Line Generator</h3><p>User enters newsletter topic and subscriber type. Gets 5 subject line options with an open rate strategy note — perfect for Sender, ConvertKit, or Mailchimp users.</p><p class="tool-sells">💰 Sells well — newsletter creators invest in tools that improve their open rates</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">42</div><div class="tool-body"><h3>Blog Niche Finder Quiz</h3><p>User answers 6 questions about interests, expertise, and income goals. Gets a personalised niche recommendation with a monetisation strategy, competition level, and 3 starter post ideas.</p><p class="tool-sells">💰 High demand — niche selection is the first question every new blogger asks</p></div><span class="tool-type-badge badge-quiz">Quiz Tool</span></div>
+    <div class="tool-card"><div class="tool-num">43</div><div class="tool-body"><h3>Content Repurposing Idea Generator</h3><p>User describes one piece of content they already have. Gets 5 specific ways to repurpose it across different platforms with the exact format and hook for each.</p><p class="tool-sells">💰 High demand — content creators want to do less work and reach more people simultaneously</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">44</div><div class="tool-body"><h3>Content Pillar Planning Worksheet</h3><p>User enters niche and audience pain points. Gets an interactive worksheet building their content pillar structure — 4 pillars, sub-topics, and a recommended posting frequency.</p><p class="tool-sells">💰 Sells well — content strategy tools are bought by serious bloggers who want to grow systematically</p></div><span class="tool-type-badge badge-worksheet">Worksheet Tool</span></div>
+    <div class="tool-card"><div class="tool-num">45</div><div class="tool-body"><h3>Opt-In Freebie Idea Generator</h3><p>User enters blog niche and ideal subscriber. Gets 5 specific freebie ideas with a format, a title, a delivery method, and a one-line pitch — ready to build immediately.</p><p class="tool-sells">💰 High demand — every blogger needs a lead magnet and most struggle to decide what to create</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">46</div><div class="tool-body"><h3>Podcast Episode Idea Generator</h3><p>User enters podcast niche and target listener. Gets 5 episode ideas with a title, talking points, a format recommendation, and a one-paragraph episode description.</p><p class="tool-sells">💰 Moderate demand — podcasters plan weeks ahead and regularly run out of fresh episode ideas</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">47</div><div class="tool-body"><h3>Content Creator Monetisation Quiz</h3><p>User answers 8 questions about their audience size, content style, and income goals. Gets a personalised monetisation strategy with 3 recommended revenue streams ranked by effort and potential.</p><p class="tool-sells">💰 High demand — monetisation questions are the most searched topic by content creators at every level</p></div><span class="tool-type-badge badge-quiz">Quiz Tool</span></div>
+    <div class="tool-card"><div class="tool-num">48</div><div class="tool-body"><h3>Email Welcome Sequence Planner</h3><p>User enters their niche and lead magnet topic. Gets a 5-email welcome sequence plan — subject line, email goal, key message, and CTA for each email — ready to write from.</p><p class="tool-sells">💰 Sells well — email sequence planning is a major bottleneck for bloggers building their list</p></div><span class="tool-type-badge badge-worksheet">Worksheet Tool</span></div>
+  </div>
+</div>
+
+<!-- ══════════════ NICHE 5 — WELLNESS ══════════════ -->
+<div class="niche-section" id="wellness">
+  <div class="niche-header">
+    <div class="niche-icon" style="background:var(--green-light);">💆</div>
+    <div class="niche-header-text"><h2>Wellness &amp; Lifestyle</h2><p>Wellness coaches, yoga teachers, mental health advocates, fitness creators, and self-care enthusiasts</p></div>
+  </div>
+  </div>
+  <div class="tools-grid" id="grid-wellness">
+    <div class="tool-card star-pick"><div class="tool-num">49</div><div class="tool-body"><h3>Daily Journal Prompt Generator</h3><p>User selects a mood or intention (gratitude, healing, goal-setting, creativity) and gets 5 gentle specific journal prompts — deep enough to be useful, light enough not to overwhelm.</p><p class="tool-sells">💰 High demand — journaling tools are top-selling wellness digital products on Gumroad and Etsy right now</p></div><span class="tool-type-badge badge-generator">Journal Generator</span></div>
+    <div class="tool-card"><div class="tool-num">50</div><div class="tool-body"><h3>Daily Affirmation Generator</h3><p>User selects a focus area (confidence, abundance, health, relationships) and gets 5 natural non-cheesy affirmations to say aloud, write, or use as phone wallpaper text.</p><p class="tool-sells">💰 High demand — affirmation content is evergreen with a massive audience across all age groups</p></div><span class="tool-type-badge badge-affirmation">Affirmation Generator</span></div>
+    <div class="tool-card"><div class="tool-num">51</div><div class="tool-body"><h3>Personalised Affirmation Generator</h3><p>User enters their name and current life challenge. Gets 5 deeply personalised affirmations using their name that speak directly to their situation — plus a daily practice for each.</p><p class="tool-sells">💰 Sells well — personalisation makes affirmation tools feel premium and worth paying for</p></div><span class="tool-type-badge badge-affirmation">Affirmation Generator</span></div>
+    <div class="tool-card"><div class="tool-num">52</div><div class="tool-body"><h3>Gratitude Journal Prompt Generator</h3><p>User selects a gratitude style (quick, deep, seasonal, relationship-focused). Gets 5 specific prompts with a reflection question and a suggested journaling format for each.</p><p class="tool-sells">💰 High demand — gratitude content is the gateway into the wellness niche for most new buyers</p></div><span class="tool-type-badge badge-generator">Journal Generator</span></div>
+    <div class="tool-card"><div class="tool-num">53</div><div class="tool-body"><h3>30-Day Wellness Challenge Builder</h3><p>User selects a wellness focus (sleep, movement, hydration, mindfulness). Gets a complete 30-day challenge with one daily task, a weekly theme, and a Sunday check-in prompt.</p><p class="tool-sells">💰 High demand — challenge formats are widely shared on social media and drive massive organic traffic</p></div><span class="tool-type-badge badge-checklist">Challenge Builder</span></div>
+    <div class="tool-card"><div class="tool-num">54</div><div class="tool-body"><h3>Self-Care Style Quiz</h3><p>User answers 7 questions about lifestyle, stress triggers, and preferred ways to recharge. Gets a personalised self-care style result with 5 matched rituals.</p><p class="tool-sells">💰 High demand — quiz tools in wellness are among the most shared digital products on Pinterest</p></div><span class="tool-type-badge badge-quiz">Quiz Tool</span></div>
+    <div class="tool-card"><div class="tool-num">55</div><div class="tool-body"><h3>Seasonal Intention Journal Generator</h3><p>User selects the current season and biggest life focus. Gets a seasonal intention statement, 3 aligned actions, a release prompt, and a self-compassion reminder.</p><p class="tool-sells">💰 Evergreen — seasonal content spikes 4 times a year making this a consistent traffic tool</p></div><span class="tool-type-badge badge-generator">Journal Generator</span></div>
+    <div class="tool-card"><div class="tool-num">56</div><div class="tool-body"><h3>Morning Mindset Affirmation Generator</h3><p>User selects their intention for the day (focus, calm, courage, joy). Gets 3 morning affirmations plus a 2-minute breathing script and a power phrase to carry through the day.</p><p class="tool-sells">💰 Sells well — morning routine content is perennially popular and buyers return to these tools daily</p></div><span class="tool-type-badge badge-affirmation">Affirmation Generator</span></div>
+    <div class="tool-card"><div class="tool-num">57</div><div class="tool-body"><h3>Self-Care Ritual Checklist Builder</h3><p>User enters available time and current stress level. Gets a personalised self-care sequence with timed activities, a grounding step, and a closing reflection prompt.</p><p class="tool-sells">💰 Sells well — buyers want personalised suggestions not generic self-care lists</p></div><span class="tool-type-badge badge-checklist">Checklist Builder</span></div>
+    <div class="tool-card"><div class="tool-num">58</div><div class="tool-body"><h3>Evening Wind-Down Journal Generator</h3><p>User enters their bedtime and biggest sleep challenge. Gets a personalised wind-down sequence with timed steps, a screen-free activity, and a sleep affirmation to close the day.</p><p class="tool-sells">💰 High demand — sleep and wind-down content is one of the fastest-growing wellness subcategories</p></div><span class="tool-type-badge badge-generator">Journal Generator</span></div>
+    <div class="tool-card"><div class="tool-num">59</div><div class="tool-body"><h3>Burnout Risk Assessment Quiz</h3><p>User answers 10 questions about their work habits, energy levels, and stress patterns. Gets a personalised burnout risk score with a colour-coded result and 5 specific recovery recommendations.</p><p class="tool-sells">💰 High demand — burnout awareness is a major wellness topic and assessment tools spread virally</p></div><span class="tool-type-badge badge-quiz">Quiz Tool</span></div>
+    <div class="tool-card"><div class="tool-num">60</div><div class="tool-body"><h3>Fitness Goal Tracker Builder</h3><p>User enters their fitness goal and current level. Gets a personalised 4-week milestone checklist with weekly check-in prompts, a progress celebration idea, and a habit anchor statement.</p><p class="tool-sells">💰 Sells well — fitness goal setting is searched heavily in January and September every year</p></div><span class="tool-type-badge badge-checklist">Checklist Builder</span></div>
+  </div>
+</div>
+
+<!-- ══════════════ NICHE 6 — EDUCATION ══════════════ -->
+<div class="niche-section" id="education">
+  <div class="niche-header">
+    <div class="niche-icon" style="background:#F0EEFF;">📚</div>
+    <div class="niche-header-text"><h2>Education &amp; Kids</h2><p>Teachers, homeschool educators, tutors, school counsellors, and educational content creators</p></div>
+  </div>
+  </div>
+  <div class="tools-grid" id="grid-education">
+    <div class="tool-card star-pick"><div class="tool-num">61</div><div class="tool-body"><h3>Lesson Starter Prompt Generator</h3><p>Teacher picks subject and grade level and gets 5 engaging lesson opener prompts — discussion questions, warm-up activities, curiosity hooks, and real-world connection starters.</p><p class="tool-sells">💰 High demand — teachers plan 5 lessons a week and spend too long on openers every single time</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">62</div><div class="tool-body"><h3>Report Card Comment Generator</h3><p>Teacher selects subject, effort level, and student strength. Gets 5 professional positive report card comment starters personalised and ready to edit with the student's name.</p><p class="tool-sells">💰 High demand — report card writing is the most dreaded teacher task and happens multiple times a year</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">63</div><div class="tool-body"><h3>Differentiated Lesson Worksheet Generator</h3><p>Teacher enters topic and grade level. Gets a worksheet outline with beginner, intermediate, and advanced versions of the same activity — ready to build in Canva or Google Docs.</p><p class="tool-sells">💰 Sells well — differentiated instruction is required in most classrooms and worksheets take hours to create</p></div><span class="tool-type-badge badge-worksheet">Worksheet Tool</span></div>
+    <div class="tool-card"><div class="tool-num">64</div><div class="tool-body"><h3>Classroom Activity Idea Generator</h3><p>Teacher picks activity type and group size. Gets 5 ready-to-run classroom activity ideas with a quick setup note, materials list, and a learning outcome for each.</p><p class="tool-sells">💰 Sells well — teachers buy activity packs constantly and an interactive generator feels fresh and valuable</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">65</div><div class="tool-body"><h3>Student Learning Style Quiz</h3><p>Student or parent answers 10 questions. Gets a personalised learning style result (visual, auditory, kinesthetic, reading-writing) with 5 specific study strategies matched to their style.</p><p class="tool-sells">💰 High demand — learning style tools are widely used in schools and shared between parents</p></div><span class="tool-type-badge badge-quiz">Quiz Tool</span></div>
+    <div class="tool-card"><div class="tool-num">66</div><div class="tool-body"><h3>STEM Challenge Idea Generator</h3><p>Teacher selects grade level and available materials (paper, tape, straws, blocks). Gets 5 hands-on STEM challenge ideas with a problem statement, success criteria, and debrief questions.</p><p class="tool-sells">💰 Growing niche — STEM is a top education priority and teachers actively seek fresh challenge ideas</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">67</div><div class="tool-body"><h3>Creative Writing Starter Worksheet</h3><p>User selects genre and grade level. Gets an interactive story starter worksheet with a character builder, a setting prompt, a conflict idea, and 3 opening sentence options to choose from.</p><p class="tool-sells">💰 Sells well — creative writing tools are used in both schools and homeschool settings year-round</p></div><span class="tool-type-badge badge-worksheet">Worksheet Tool</span></div>
+    <div class="tool-card"><div class="tool-num">68</div><div class="tool-body"><h3>Student Reward Idea Generator</h3><p>Teacher enters age group and current behaviour goal. Gets 5 creative low-cost reward ideas with a description of how to implement each and why it works for that age group.</p><p class="tool-sells">💰 Moderate demand — reward system tools appeal to both classroom teachers and homeschool parents</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">69</div><div class="tool-body"><h3>Parent Newsletter Prompt Generator</h3><p>Teacher selects communication type (weekly update, event announcement, concern outreach). Gets 3 complete ready-to-edit newsletter blurbs or email templates for each type.</p><p class="tool-sells">💰 Sells well — parent communication is a significant time drain for classroom teachers every week</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">70</div><div class="tool-body"><h3>Back-to-School Teacher Checklist Builder</h3><p>Teacher enters their grade level and school start date. Gets a personalised countdown checklist — classroom setup, admin tasks, parent communication, and first-day plan — with a week-by-week timeline.</p><p class="tool-sells">💰 Seasonal bestseller — teacher back to school content peaks every July and August</p></div><span class="tool-type-badge badge-checklist">Checklist Builder</span></div>
+    <div class="tool-card"><div class="tool-num">71</div><div class="tool-body"><h3>Reading Response Worksheet Generator</h3><p>Teacher enters book title and grade level. Gets a differentiated reading response worksheet with literal, inferential, and critical thinking questions — ready to print or share digitally.</p><p class="tool-sells">💰 High demand — reading response activities are used in nearly every classroom from grades 2 to 8</p></div><span class="tool-type-badge badge-worksheet">Worksheet Tool</span></div>
+    <div class="tool-card"><div class="tool-num">72</div><div class="tool-body"><h3>Subject Passion Finder Quiz for Students</h3><p>Student answers 8 fun questions about what energises and bores them academically. Gets a personalised subject strength profile with 3 career paths that align with their natural interests.</p><p class="tool-sells">💰 Moderate demand — school counsellors and homeschool families both use tools like this for guidance</p></div><span class="tool-type-badge badge-quiz">Quiz Tool</span></div>
+    <div class="tool-card"><div class="tool-num">73</div><div class="tool-body"><h3>Morning Meeting Topic Generator</h3><p>Teacher selects grade level and current class focus (community building, social-emotional, academic). Gets 5 morning meeting topic ideas with a discussion prompt, an activity, and a connection question.</p><p class="tool-sells">💰 Growing demand — morning meeting is standard practice in many schools and teachers need fresh topics daily</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+  </div>
+</div>
+
+<!-- ══════════════ NICHE 7 — FOOD & HOME ══════════════ -->
+<div class="niche-section" id="food">
+  <div class="niche-header">
+    <div class="niche-icon" style="background:#FFF5E0;">🍳</div>
+    <div class="niche-header-text"><h2>Food &amp; Home</h2><p>Recipe creators, food bloggers, home organisers, budget living creators, and meal planning enthusiasts</p></div>
+  </div>
+  </div>
+  <div class="tools-grid" id="grid-food">
+    <div class="tool-card star-pick"><div class="tool-num">74</div><div class="tool-body"><h3>Weekly Dinner Idea Generator</h3><p>User enters number of people, dietary preferences, and available cook time. Gets 7 dinner ideas — one per day — with a difficulty rating, prep time, and a one-line description of each meal.</p><p class="tool-sells">💰 High demand — what's for dinner is one of the most googled questions every single day worldwide</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">75</div><div class="tool-body"><h3>Recipe Idea Generator by Ingredient</h3><p>User types 3 to 5 ingredients they have on hand. Gets 5 specific recipe ideas using those exact ingredients — with a dish name, cooking method, and a quick tip for each.</p><p class="tool-sells">💰 High demand — people search for what to cook with what they have every day of the week</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">76</div><div class="tool-body"><h3>Grocery List Builder by Meal Plan</h3><p>User enters 5 planned meals for the week. Gets a complete organised grocery list sorted by store section — produce, dairy, meat, pantry — with quantities and budget estimate.</p><p class="tool-sells">💰 Sells well — grocery planning tools are used weekly and buyers return to them every single week</p></div><span class="tool-type-badge badge-checklist">Checklist Builder</span></div>
+    <div class="tool-card"><div class="tool-num">77</div><div class="tool-body"><h3>Budget Meal Plan Generator</h3><p>User enters weekly grocery budget and family size. Gets a 5-day meal plan that fits the budget with a cost estimate per meal, a prep tip, and a batch cooking suggestion.</p><p class="tool-sells">💰 High demand — budget cooking content is more searched than ever as cost of living rises globally</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">78</div><div class="tool-body"><h3>Seasonal Recipe Theme Generator</h3><p>User selects a season or holiday. Gets 5 seasonal recipe theme ideas with a signature ingredient, a flavour profile, and 3 dish suggestions that fit the theme — perfect for food blog content.</p><p class="tool-sells">💰 Evergreen — seasonal food content is published by every food blogger 4 times a year</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">79</div><div class="tool-body"><h3>Recipe Serving Size Calculator</h3><p>User enters original recipe servings and desired servings. Gets all ingredient quantities automatically scaled up or down with a note about which ingredients should not be scaled linearly (like salt, baking powder).</p><p class="tool-sells">💰 High demand — home cooks scale recipes constantly and the math is a consistent pain point</p></div><span class="tool-type-badge badge-calculator">Calculator</span></div>
+    <div class="tool-card"><div class="tool-num">80</div><div class="tool-body"><h3>Home Declutter Challenge Builder</h3><p>User enters available time (30 days, 2 weeks, weekend). Gets a personalised declutter challenge with one daily room or category task, a donation tip, and a motivational prompt for each day.</p><p class="tool-sells">💰 Sells well — home organisation is a perennial bestselling niche especially in January and spring</p></div><span class="tool-type-badge badge-checklist">Checklist Builder</span></div>
+    <div class="tool-card"><div class="tool-num">81</div><div class="tool-body"><h3>Home Organisation System Generator</h3><p>User enters the room they want to organise and their biggest storage problem. Gets a personalised organisation system with 5 specific steps, product suggestions, and a maintenance routine.</p><p class="tool-sells">💰 Sells well — home organisation content is one of the top-performing niches on Pinterest year-round</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">82</div><div class="tool-body"><h3>Weekly Budget Planner Calculator</h3><p>User enters monthly income and fixed expenses. Gets a personalised weekly spending budget broken into categories — food, transport, fun, savings — with a daily spending allowance.</p><p class="tool-sells">💰 High demand — budget planning tools are searched by millions of people every month</p></div><span class="tool-type-badge badge-calculator">Calculator</span></div>
+    <div class="tool-card"><div class="tool-num">83</div><div class="tool-body"><h3>Pantry Staples List Generator</h3><p>User enters their cooking style (Mediterranean, Asian, comfort food, quick meals). Gets a personalised pantry staples list with a reason for each item and a budget-friendly sourcing tip.</p><p class="tool-sells">💰 Moderate demand — setting up a functional pantry is a universal goal for new home cooks</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">84</div><div class="tool-body"><h3>Cooking Confidence Quiz</h3><p>User answers 8 questions about their kitchen skills, comfort level, and cooking goals. Gets a personalised cooking level result with 5 recommended next skills to learn and a starter recipe for each.</p><p class="tool-sells">💰 Moderate demand — cooking confidence is a growing niche especially among young adults learning to cook</p></div><span class="tool-type-badge badge-quiz">Quiz Tool</span></div>
+    <div class="tool-card"><div class="tool-num">85</div><div class="tool-body"><h3>Seasonal Home Maintenance Checklist Builder</h3><p>User selects their current season and home type (apartment, house, rental). Gets a personalised seasonal maintenance checklist with tasks, a suggested timeline, and a rough cost estimate for each item.</p><p class="tool-sells">💰 Sells well — home maintenance content is widely searched and most people do not know what to do when</p></div><span class="tool-type-badge badge-checklist">Checklist Builder</span></div>
+    <div class="tool-card"><div class="tool-num">86</div><div class="tool-body"><h3>Food Blog Post Idea Generator</h3><p>Food blogger enters their niche (vegan, budget, family, desserts) and gets 5 specific blog post ideas with a working title, a target keyword, and a content angle for each.</p><p class="tool-sells">💰 Sells well — food blogging is one of the most saturated niches and differentiated content ideas are highly valued</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+  </div>
+</div>
+
+<!-- ══════════════ NICHE 8 — CELEBRATIONS ══════════════ -->
+<div class="niche-section" id="celebrations">
+  <div class="niche-header">
+    <div class="niche-icon" style="background:#FFF0F3;">💍</div>
+    <div class="niche-header-text"><h2>Celebrations &amp; Events</h2><p>Wedding planners, party stylists, event organisers, gift guide creators, and celebration enthusiasts</p></div>
+  </div>
+  </div>
+  <div class="tools-grid" id="grid-celebrations">
+    <div class="tool-card star-pick"><div class="tool-num">87</div><div class="tool-body"><h3>Wedding Theme Idea Generator</h3><p>Couple enters their style preferences (rustic, modern, boho, glamorous) and season. Gets 3 unique wedding theme concepts with a colour palette, decor direction, florals suggestion, and vibe description for each.</p><p class="tool-sells">💰 High demand — wedding planning is a year-round multi-billion dollar niche and engaged couples search constantly</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">88</div><div class="tool-body"><h3>Wedding Hashtag Generator</h3><p>User enters both names and wedding date. Gets 10 unique wedding hashtag ideas — punny, romantic, and modern styles — with a short description of the vibe each one creates.</p><p class="tool-sells">💰 High demand — wedding hashtags are searched by nearly every engaged couple planning a social media presence</p></div><span class="tool-type-badge badge-name">Name Generator</span></div>
+    <div class="tool-card"><div class="tool-num">89</div><div class="tool-body"><h3>Wedding Planning Checklist Builder</h3><p>User enters wedding date and approximate guest count. Gets a personalised month-by-month wedding planning checklist from 12 months out to the day-of — with vendor booking timelines and budget milestones.</p><p class="tool-sells">💰 High demand — wedding planning checklists are among the most downloaded digital products in the wedding niche</p></div><span class="tool-type-badge badge-checklist">Checklist Builder</span></div>
+    <div class="tool-card"><div class="tool-num">90</div><div class="tool-body"><h3>Baby Shower Theme Generator</h3><p>User enters baby gender (or neutral), host relationship, and style preference. Gets 3 specific baby shower theme ideas with a colour palette, decor suggestions, game ideas, and food theme.</p><p class="tool-sells">💰 Sells well — baby showers are planned multiple times a year in every social circle</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">91</div><div class="tool-body"><h3>Party Favour Idea Generator</h3><p>User selects the event type and budget per guest. Gets 5 creative favour ideas with a description, a DIY vs buy recommendation, and a packaging suggestion for each.</p><p class="tool-sells">💰 Sells well — party favour ideas are searched for every type of celebration from birthdays to weddings</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">92</div><div class="tool-body"><h3>Table Setting Concept Generator</h3><p>User enters event style and colour preference. Gets 3 complete table setting concepts with a centrepiece idea, place setting description, linen suggestion, and mood lighting tip for each.</p><p class="tool-sells">💰 Moderate demand — table styling is a highly visual niche with strong Pinterest performance</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">93</div><div class="tool-body"><h3>Gift Idea Generator by Personality</h3><p>User answers 5 questions about the recipient (age, hobbies, relationship, budget). Gets 5 specific gift ideas with a purchase link suggestion, a personalisation note, and a gifting occasion for each.</p><p class="tool-sells">💰 High demand — gift ideas are searched by millions of people before every major holiday and birthday</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">94</div><div class="tool-body"><h3>Event Name Generator</h3><p>User enters the event type, theme, and host name. Gets 5 creative catchy event name ideas with a short tagline for each — perfect for parties, fundraisers, pop-ups, and community events.</p><p class="tool-sells">💰 Moderate demand — event naming is a pain point for anyone planning a public or semi-public gathering</p></div><span class="tool-type-badge badge-name">Name Generator</span></div>
+    <div class="tool-card"><div class="tool-num">95</div><div class="tool-body"><h3>Event Day-Of Timeline Builder</h3><p>User enters event start time, end time, and type (wedding, birthday, corporate). Gets a complete minute-by-minute day-of timeline with vendor arrival slots, key moments, and buffer time built in.</p><p class="tool-sells">💰 Sells well — day-of timeline tools are used by both professional planners and DIY hosts</p></div><span class="tool-type-badge badge-checklist">Checklist Builder</span></div>
+    <div class="tool-card"><div class="tool-num">96</div><div class="tool-body"><h3>Wedding Style Quiz</h3><p>Couple answers 8 visual style questions. Gets a personalised wedding aesthetic result (rustic romance, modern minimalist, boho garden, glamorous classic) with a full style guide and vendor type recommendations.</p><p class="tool-sells">💰 High demand — wedding style quizzes are among the most shared content in the wedding planning niche</p></div><span class="tool-type-badge badge-quiz">Quiz Tool</span></div>
+    <div class="tool-card"><div class="tool-num">97</div><div class="tool-body"><h3>Holiday Party Theme Generator</h3><p>User enters the holiday and group size. Gets 3 unique party theme ideas with a decor direction, playlist style, signature drink concept, and one statement activity for each theme.</p><p class="tool-sells">💰 Seasonal bestseller — holiday party planning content peaks every October through December</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">98</div><div class="tool-body"><h3>Invitation Wording Generator</h3><p>User selects event type (formal wedding, casual birthday, baby shower, retirement) and tone (formal, warm, playful). Gets 3 complete invitation wording options ready to send to a designer or print at home.</p><p class="tool-sells">💰 Sells well — invitation wording is one of the most googled wedding and event planning questions</p></div><span class="tool-type-badge badge-generator">Generator</span></div>
+    <div class="tool-card"><div class="tool-num">99</div><div class="tool-body"><h3>Birthday Party Planning Checklist Builder</h3><p>User enters child or adult party, guest count, and weeks until the event. Gets a personalised countdown checklist covering venue, invitations, decor, food, activities, and day-of tasks.</p><p class="tool-sells">💰 High demand — birthday parties are planned millions of times a year and people always feel unprepared</p></div><span class="tool-type-badge badge-checklist">Checklist Builder</span></div>
+    <div class="tool-card"><div class="tool-num">100</div><div class="tool-body"><h3>Party Planning Style Quiz</h3><p>User answers 7 questions about their hosting personality (DIY lover, stress avoider, detail obsessed, spontaneous planner). Gets a personalised party planner profile with tips and tools matched to their style.</p><p class="tool-sells">💰 Moderate demand — personality quiz tools in the events niche perform well on Pinterest and are widely shared</p></div><span class="tool-type-badge badge-quiz">Quiz Tool</span></div>
+  </div>
+</div>
+
+<!-- ══ BACK COVER ══ -->
+<div class="back-cover page-break">
+  <span class="section-eyebrow">100 ideas. One weekend. Your first tool.</span>
+  <h2>Pick one. Build it. Sell it.</h2>
+  <p>You now have 100 specific interactive tool ideas sorted by niche. Pick the one that excited you most, take it into the <strong>Sell Your First AI Tool — Studio</strong>, and get your two complete AI prompts in minutes. By Sunday you could have a real live tool for sale.</p>
+  <div class="back-links">
+    <a href="https://pincraftai.gumroad.com/l/qzlkq" target="_blank" class="back-link">Get the Sell Your First AI Tool — Studio — $19 →</a>
+    <a href="https://www.instantrights.com/appointment" target="_blank" class="back-link outline">Book a Build With Me Session</a>
+  </div>
+  <div class="social-row">
+    <a href="https://www.youtube.com/channel/UCusY57wfUQSpbnLSg7FKt1Q" target="_blank" class="social-icon">
+      <svg width="32" height="22" viewBox="0 0 90 63" xmlns="http://www.w3.org/2000/svg"><path d="M88.1 9.8C87 5.8 83.9 2.7 79.9 1.6 72.9 0 45 0 45 0S17.1 0 10.1 1.6C6.1 2.7 3 5.8 1.9 9.8 0 16.8 0 31.5 0 31.5s0 14.7 1.9 21.7c1.1 4 4.2 7.1 8.2 8.2C17.1 63 45 63 45 63s27.9 0 34.9-1.6c4-1.1 7.1-4.2 8.2-8.2C90 46.2 90 31.5 90 31.5s0-14.7-1.9-21.7z" fill="#FF0000"/><polygon points="36,45 59,31.5 36,18" fill="#FFFFFF"/></svg>
+      Watch Rockell on YouTube
+    </a>
+    <span style="color:var(--border);">|</span>
+    <a href="https://blog.instantrights.com" target="_blank" class="social-icon">📝 blog.instantrights.com</a>
+    <span style="color:var(--border);">|</span>
+    <a href="https://pincraftai.com" target="_blank" class="social-icon">📌 PinCraft AI</a>
+  </div>
+  <p style="margin-top:22px;font-size:.74rem;color:var(--muted);">© Rockell — instantrights.com | All 100 ideas are original and intended for your personal use to build and sell digital products.</p>
+</div>
+
+<script>
+// ── NAV SCROLL HIGHLIGHT ──
+function setNav(el){
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  el.classList.add('active');
+}
+window.addEventListener('scroll',()=>{
+  const ids=['how-to','etsy','moms','entrepreneurs','bloggers','wellness','education','food','celebrations'];
+  let cur='';
+  ids.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el&&window.scrollY>=el.offsetTop-120) cur=id;
+  });
+  document.querySelectorAll('.nav-item').forEach(n=>{
+    n.classList.remove('active');
+    if(n.getAttribute('href')==='#'+cur) n.classList.add('active');
+  });
+},{passive:true});
+
+</script>
+</body>
+</html>
